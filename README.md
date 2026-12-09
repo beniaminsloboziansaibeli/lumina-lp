@@ -1,5 +1,7 @@
 # Lumina s-a arătat — landing page
 
+**Live:** https://beniaminsloboziansaibeli.github.io/lumina-lp/
+
 Landing page for **“Lumina s-a arătat”** (“The Light Has Appeared”), a Christmas concert tour in December 2026 by a children's choir and a chamber orchestra. The page tells who we are, what our mission is, where and when the concerts take place and what is on the programme, with photos and an opening film from the rehearsals.
 
 Work in progress: concert details and contact numbers are still placeholders; a Russian version is planned.
