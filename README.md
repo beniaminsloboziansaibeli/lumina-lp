@@ -1,7 +1,22 @@
 # Lumina s-a arătat — landing page
 
-Site-ul de prezentare al turneului de Crăciun „Lumina s-a arătat” (decembrie 2026): un cor de copii și o orchestră de cameră. Pagina spune cine suntem, ce misiune avem, unde și când sunt concertele, ce e în program, cu fotografii și un film de deschidere.
+Landing page for **“Lumina s-a arătat”** (“The Light Has Appeared”), a Christmas concert tour in December 2026 by a children's choir and a chamber orchestra. The page tells who we are, what our mission is, where and when the concerts take place and what is on the programme, with photos and an opening film from the rehearsals.
 
-Repo privat până la lansare: conține fotografii cu copiii din cor.
+Work in progress: concert details and contact numbers are still placeholders; a Russian version is planned.
 
-**Stack:** HTML · CSS · JavaScript · video HTML5 (montaj desktop 3:2 și mobil 9:16)
+## Design
+- **Hero:** a night-blue scene (`#111B2E`) with a cold-tinted film of the choir, starlight rays and light snowfall, bold uppercase title and an ice-silver date label
+- **Page:** snow-white background (`#F5F1EA`), a left column of labels with an ice line, frosted-glass cards overlapping the photos
+- **Accents:** champagne gold `#C9A465`, ice blue `#B7CFE0`, steel-blue buttons `#2F5878`; typeface Red Hat Display
+- **Sections:** hero film, about, concerts, mission, programme, gallery, contact
+
+## Hero film
+Edited from rehearsal footage: a 3:2 cut for desktop and a 9:16 cut for phones, silent loop, played at 0.7× speed, exported as MP4 (H.264) and WebM with AVIF/JPEG posters, all under 6 MB. It starts only after the page has loaded.
+
+## Run locally
+```bash
+python3 -m http.server 8791
+```
+Then open http://localhost:8791.
+
+**Stack:** HTML · CSS · JavaScript · HTML5 video (ffmpeg) · AVIF/WebP
