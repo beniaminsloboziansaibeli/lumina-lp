@@ -1,0 +1,95 @@
+# Lumina s-a arătat · landing page
+
+Acesta e site-ul de prezentare al turneului de Crăciun „Lumina s-a arătat” (decembrie 2026), cu un cor de copii și o orchestră de cameră.
+
+Pagina spune cine suntem, ce misiune avem, unde și când sunt concertele, ce e în program, și ne arată în fotografii și film. Limba este româna; mai târziu se adaugă și rusa.
+
+Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lumina-site`. Nu îl atinge de aici.
+
+## Reguli de lucru (obligatorii)
+1. **Logic.** Înțelege cererea, citește doar ce trebuie, decide, apoi execută. Nu reface ce s-a stabilit deja. Dacă ceva e neclar, pune o singură întrebare scurtă.
+2. **Econom.**
+   - Fă puține apeluri de tool, cu edituri țintite (Edit sau sed), nu rescrie fișiere întregi.
+   - Fără subagenți și fără sesiuni noi dacă nu le cere utilizatorul.
+   - Folosește capturi de ecran la scară mică și verifică textul cu JS sau `read_page`.
+3. **Soluții web bune, fără framework-uri** cât timp pagina rămâne una singură: HTML semantic, CSS modern și JS mic, fără dependențe.
+   - Imagini: AVIF sau WebP cu fallback JPEG, `srcset` și `sizes`, `loading="lazy"` sub fold, dimensiuni explicite.
+   - Fonturi: `preconnect`, `display=swap`, maximum două familii.
+   - Accesibilitate: contrast AA, `focus-visible`, `alt`, `aria` la meniu; `prefers-reduced-motion` oprește ninsoarea, razele și animațiile.
+   - SEO: `title` și `description`, Open Graph cu imagine, JSON-LD `MusicEvent` pentru fiecare concert, `lang`.
+   - Performanță: țintă Lighthouse ≥ 90 pe mobil; filmul are poster și se încarcă după prima pictură.
+4. **Verifică înainte să spui „gata”.**
+   - Configurația `lumina-lp` din `.claude/launch.json` servește pagina la http://localhost:8791.
+   - Verifică la 1440 și la 375 px: fără derulare orizontală (`scrollWidth == clientWidth`), fără erori în consolă, titlurile încap în pagină.
+   - La final resetează viewport-ul la desktop.
+5. **Reguli de conținut (de la utilizator):**
+   - Stil nobil, elegant, contemporan, de iarnă.
+   - **Fără cifre sau statistici.**
+   - **La contact apar doar numere de telefon.**
+   - Datele, programul și telefoanele rămân marcate „de exemplu” până vin cele reale.
+6. **Tipografie.**
+   - „s-a arătat” nu se rupe niciodată la cratimă (`white-space: nowrap`).
+   - Orice font nou se testează cu ă â î ș ț, și la majuscule.
+   - Nu folosi Cormorant: are circumflexul desprins pe â și î.
+7. **Memorie.** La finalul fiecărei etape actualizează secțiunea „Progres” de mai jos, cu data și o singură linie.
+8. Nu face commit sau deploy fără acordul utilizatorului.
+
+## Structura
+- `index.html` este pagina (modelul G2), cu tot CSS-ul și JS-ul în interior.
+- `img/` conține fotografiile de la repetiții, JPEG de 1800 px, previzualizări din Drive. Lista de mai jos spune ce arată fiecare.
+
+  | Fișier | Ce arată |
+  |---|---|
+  | `cor-dirijor` | dirijorul, cu spatele, în fața corului |
+  | `cor-aproape` | corul, de aproape |
+  | `cor-repetitie` | repetiția |
+  | `dirijor` | dirijorul |
+  | `foi` | partiturile, cu copiii (portret) |
+  | `pian` | la pian (portret) |
+  | `pian-voci` | repetiție la pian |
+  | `copii` | copiii |
+  | `scena` | corul pe scenă |
+- `video/` conține filmul din hero, 27 s, fără sunet, în buclă. Sursa sunt clipurile din MEGA, folderul „video”, din 14.11.2026, descărcate în `~/Downloads`.
+  - `hero-3x2` e varianta desktop (1280×854), `hero-9x16` varianta mobil (720×1280). Fiecare are MP4, WebM și poster JPEG (fără AVIF: nu trece verificarea artifactului public). Redare la 0,7× (`playbackRate` în JS).
+  - Conține doar clipurile cu corul care cântă și dirijorul: `112111`, `111911`, `111956`, `113225`, `111921`. Tăieturile sunt în `_video/` (nu se publică).
+- `_drive/` e folderul de lucru și nu se publică.
+  - `ids.tsv` mapează 139 de nume de fișiere la ID-uri din Drive. Folderul sursă este https://drive.google.com/drive/folders/1fC7Y0b02-w5Xp4PQZnWkmFfEXYGlJc12, cu fișiere NEF RAW de circa 30 MB.
+  - Pentru o previzualizare folosește `https://drive.google.com/thumbnail?id=<ID>&sz=w2000`.
+  - Mai conține `t/` (miniaturi), `big/` (candidate mari) și `sheet.html` (planșa de contact).
+- Referințele de design, adică capturile site-urilor de coruri, sunt în `~/Desktop/lumina-site/referinte-coruri/jpg/`. G2 pornește de la `bachsociety.jpg`.
+
+## Designul ales: G2 (stil Netherlands Bach Society, varianta de iarnă)
+- **Hero:** noapte `#111B2E`, film nuanțat rece, raze de lumină stelară, ninsoare rară, titlu cu majuscule groase și o etichetă argintiu-gheață cu datele.
+- **Pagina:** fundal alb-zăpadă `#F5F1EA`, o coloană de etichete în stânga cu linie de gheață, cartonașe din sticlă înghețată care încalecă fotografia.
+- **Accente:** auriu-șampanie `#C9A465`, gheață `#B7CFE0`, butoane oțel `#2F5878`.
+- **Font:** Red Hat Display.
+- **Ordinea secțiunilor:** hero (film), despre, concerte, misiune, program, galerie, contact.
+- **Publicat** (privat, pentru previzualizare): https://claude.ai/artifact/Nh1Gq4ZPzfcVoHQ176houW
+
+## Roadmap
+1. **Conținut real**
+   - De la utilizator: datele, sălile și orele concertelor; programul exact; textul „despre noi”; telefoanele; logo-ul, dacă există.
+   - Versiunea în rusă.
+2. **Film pentru hero**
+   - Montajul de la repetiții, 20–40 s, fără sunet, în buclă.
+   - Export MP4 H.264 și WebM, maximum 1080p și sub 6 MB, cu poster AVIF.
+   - Pe telefon se folosește posterul dacă e activat economisirea datelor.
+3. **Fotografii finale**
+   - Selecția din Drive, export din NEF în AVIF/WebP/JPEG la 3 lățimi.
+   - Galerie mai bogată.
+4. **Finisare design:** micro-interacțiuni, stări hover și focus, verificare pe iPhone și Android reale.
+5. **SEO și distribuire:** Open Graph, JSON-LD pentru concerte, favicon, `sitemap`, `robots`.
+6. **Deploy**
+   - Recomandat: GitHub Pages sau Cloudflare Pages, gratuit, cu HTTPS.
+   - Domeniul se decide împreună cu utilizatorul.
+   - Opțional: link încrucișat cu site-ul de partituri.
+7. **După lansare:** analytics simplu, fără cookie-uri (de exemplu Cloudflare Web Analytics), și audit Lighthouse.
+
+## Progres
+- 2026-12-07:
+  - Au fost machete A–I în stilurile coruri clasice de referință, apoi variantele D2, D3, E2, G2 și H2.
+  - **Ales G2.** Celelalte au fost șterse.
+  - Proiectul a fost mutat în acest folder.
+- 2026-12-08: filmul din hero e gata (roadmap 2): montaj desktop 3:2 și mobil 9:16, doar cor și dirijor, pornește după încărcare, viteză 0,7×; publicat în artifact.
+- 2026-12-08 (seara): textele redactate de utilizator în Claude Doc https://claude.ai/artifact/ApB2NYQLGEnXgEywWB24qR aplicate în index.html (backup `_video/index.before-texte.html`) și publicate în artifact.
+- Următorul pas: conținutul real (roadmap 1).
