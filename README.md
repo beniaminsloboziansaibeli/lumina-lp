@@ -22,3 +22,7 @@ python3 -m http.server 8791
 Then open http://localhost:8791.
 
 **Stack:** HTML · CSS · JavaScript · HTML5 video (ffmpeg) · AVIF/WebP
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE). See [NOTICE](NOTICE) for the photos and video, which are not covered.
