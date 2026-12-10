@@ -2,6 +2,11 @@
 
 **Live:** https://beniaminsloboziansaibeli.github.io/lumina-lp/
 
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="Desktop hero: night-blue film of the children's choir on stage with light snowfall, the title “Lumina s-a arătat” and a gold date label, 26 December – 10 January" width="74%">
+  <img src="docs/screenshots/mobile.webp" alt="The same hero on a phone, using the vertical 9:16 cut of the film and a hamburger menu" width="22%">
+</p>
+
 Landing page for **“Lumina s-a arătat”** (“The Light Has Appeared”), a Christmas concert tour in December 2026 by a children's choir and a chamber orchestra. The page tells who we are, what our mission is, where and when the concerts take place and what is on the programme, with photos and an opening film from the rehearsals.
 
 Work in progress: concert details and contact numbers are still placeholders; a Russian version is planned.
