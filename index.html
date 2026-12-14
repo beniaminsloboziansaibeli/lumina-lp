@@ -39,10 +39,10 @@ h1,h2,h3{margin:0;line-height:1.05}
   animation:twinkle 6s ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.35}}
 .reel{position:absolute;inset:0}
-.reel img,.reel video{position:absolute;right:0;top:0;width:68%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08) brightness(.82);opacity:.88;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
-.reel video{opacity:0;transition:opacity 1.4s ease}.reel.on video{opacity:.88}
-/* cold tint over the black-and-white film */
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#C79A5E 0,#3A5A86 45%,#121D33 80%);mix-blend-mode:color;opacity:.75}
+.reel img,.reel video{position:absolute;right:0;top:0;width:68%;height:100%;object-fit:cover;filter:brightness(.9);opacity:.92;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+.reel video{opacity:0;transition:opacity 1.4s ease}.reel.on video{opacity:.92}
+/* light night tint so the film sits in the hero palette */
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#C79A5E 0,#3A5A86 45%,#121D33 80%);mix-blend-mode:soft-light;opacity:.35}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,17,32,.82),transparent 55%);z-index:1}
 canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,4vw,56px);z-index:3;display:block}
@@ -65,6 +65,14 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .cap p{margin:8px 0 20px;font-weight:300;font-size:clamp(17px,1.8vw,22px);text-transform:uppercase;letter-spacing:.02em;color:#E4EEF6}
 .tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FBF3E4,#E2C793);color:var(--night);font-weight:700;font-size:14px;padding:7px 18px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(233,190,120,.28)}
 .tag svg{width:13px;height:13px;flex:none}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.listen{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:14px;color:#fff;background:rgba(17,27,46,.35);border:1px solid rgba(207,226,240,.6);padding:6px 18px 6px 12px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+.listen:hover{background:rgba(17,27,46,.6);border-color:var(--gold2)}
+.listen .eq{display:inline-flex;align-items:flex-end;gap:2px;width:14px;height:13px}
+.listen .eq i{flex:1;background:var(--gold2);height:30%;transition:height .3s}
+.listen[aria-pressed=true] .eq i{animation:eq 1s ease-in-out infinite alternate}
+.listen[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.35s}.listen[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%{height:25%}100%{height:100%}}
 
 /* mobile menu */
 .burger{display:none;position:fixed;right:max(4vw,18px);top:22px;z-index:20;width:44px;height:44px;border:1px solid rgba(207,226,240,.45);background:rgba(10,22,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer;padding:0}
@@ -167,7 +175,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .pc{flex-direction:column;gap:0}
   .vids{grid-template-columns:minmax(0,1fr)}.vids img,.vids figure:last-child img{aspect-ratio:4/3}
 }
-@media(prefers-reduced-motion:reduce){.rays,.stars{animation:none}canvas.snow{display:none}html{scroll-behavior:auto}.menu,.burger span{transition:none}}
+@media(prefers-reduced-motion:reduce){.rays,.stars,.listen .eq i{animation:none!important}canvas.snow{display:none}html{scroll-behavior:auto}.menu,.burger span{transition:none}}
 </style>
 </head>
 <body>
@@ -181,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="stars" aria-hidden="true"></div>
   <div class="rays" aria-hidden="true"></div>
   <div class="reel" aria-hidden="true">
-    <picture><source media="(max-width:700px)" srcset="video/hero-9x16.jpg"><img src="video/hero-3x2.jpg" alt="" width="1280" height="854" fetchpriority="high"></picture>
+    <picture><source media="(max-width:700px)" srcset="video/hero-9x16.jpg"><img src="video/hero-3x2.jpg" alt="" width="1280" height="720" fetchpriority="high"></picture>
     <video muted loop playsinline preload="none" tabindex="-1"></video>
   </div>
   <canvas class="snow" aria-hidden="true"></canvas>
@@ -194,7 +202,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="cap">
     <h1>LUMINA<br><span class="nw">S-A ARĂTAT</span></h1>
     <p>Atmosferă cu un cor de copii și o orchestră</p>
-    <a class="tag" href="#concerte"><svg aria-hidden="true"><use href="#flake"/></svg>26 decembrie – 10 ianuarie</a>
+    <div class="acts">
+      <a class="tag" href="#concerte"><svg aria-hidden="true"><use href="#flake"/></svg>26 decembrie – 10 ianuarie</a>
+      <button class="listen" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Ascultă-ne</span></button>
+    </div>
+    <audio preload="none" src="video/ascultane.m4a"></audio>
   </div>
   <svg class="drift" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 22 230 40 360 34S600 14 760 26 1020 46 1180 32 1360 18 1440 26V56H0Z" fill="#FBF8F3" opacity=".5"/><path d="M0 44C160 36 300 50 470 44S780 34 940 42 1240 52 1440 40V56H0Z" fill="#F5F1EA"/></svg>
 </section>
@@ -276,11 +288,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const reel=document.querySelector('.reel'),v=reel.querySelector('video');
     const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
     const pick=()=>{const k=matchMedia('(max-width:700px)').matches?'9x16':'3x2';return 'video/hero-'+k+(v.canPlayType('video/webm; codecs="vp9"')?'.webm':'.mp4')};
-    const slow=()=>{v.defaultPlaybackRate=v.playbackRate=.7};v.addEventListener('loadedmetadata',slow);
     const start=()=>{v.src=pick();v.addEventListener('playing',()=>reel.classList.add('on'),{once:true});v.play().catch(()=>{})};
     if(!calm){document.readyState==='complete'?setTimeout(start,300):addEventListener('load',()=>setTimeout(start,300),{once:true});
       matchMedia('(max-width:700px)').addEventListener('change',()=>{if(v.src){const t=v.currentTime;v.src=pick();v.currentTime=t;v.play().catch(()=>{})}});
       new IntersectionObserver(([e])=>{if(!v.src)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()}).observe(reel);}
+  }
+
+  /* „Ascultă-ne”: the song plays on its own, independent of the silent film loop */
+  {
+    const b=document.querySelector('.listen'),a=document.querySelector('.cap audio'),l=b.querySelector('.lbl');let fade;
+    const set=on=>{b.setAttribute('aria-pressed',on);l.textContent=on?'Pauză':'Ascultă-ne'};
+    const ramp=(to,ms,done)=>{clearInterval(fade);const from=a.volume,t0=performance.now();fade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=from+(to-from)*k;if(k===1){clearInterval(fade);done&&done()}},30)};
+    b.addEventListener('click',()=>{if(a.paused){a.volume=0;a.play().then(()=>{set(true);ramp(1,1200)}).catch(()=>set(false))}else{set(false);ramp(0,500,()=>a.pause())}});
+    a.addEventListener('ended',()=>{set(false);a.currentTime=0});
   }
 
   /* sparse snow — off for reduced motion, paused off-screen */

@@ -49,9 +49,10 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
   | `pian-voci` | repetiție la pian |
   | `copii` | copiii |
   | `scena` | corul pe scenă |
-- `video/` conține filmul din hero, 27 s, fără sunet, în buclă. Sursa sunt clipurile din MEGA, folderul „video”, din 14.11.2026, descărcate în `~/Downloads`.
-  - `hero-3x2` e varianta desktop (1280×854), `hero-9x16` varianta mobil (720×1280). Fiecare are MP4, WebM și poster JPEG (fără AVIF: nu trece verificarea artifactului public). Redare la 0,7× (`playbackRate` în JS).
-  - Conține doar clipurile cu corul care cântă și dirijorul: `112111`, `111911`, `111956`, `113225`, `111921`. Tăieturile sunt în `_video/` (nu se publică).
+- `video/` conține filmul din hero: buclă de 53,9 s, fără sunet, la viteză normală, din cele 10 fragmente alese de utilizator din cântarea de la repetiția din 12.12 (IMG_9683/84), stabilizate, look Kodak; trecerea sfârșit→început e o topire de 1 s.
+  - `hero-3x2` = desktop 1280×720 (numele vechi a rămas), `hero-9x16` = mobil 540×960 (decupaj central). MP4 + WebM + poster JPEG.
+  - `ascultane.m4a` = cântarea întreagă cu reverb de capelă (2:53, AAC 128k), pornită de butonul „Ascultă-ne” din hero, independent de film (fade-in 1,2 s, „Pauză” oprește).
+  - Fișierele vechi (montajul din 14.11, cantare-*) sunt în `_video/vechi/`. Montajele mari (`Lumina-cantare-final*.mp4`) sunt în `_video/`.
 - `_drive/` e folderul de lucru și nu se publică.
   - `ids.tsv` mapează 139 de nume de fișiere la ID-uri din Drive. Folderul sursă este https://drive.google.com/drive/folders/1fC7Y0b02-w5Xp4PQZnWkmFfEXYGlJc12, cu fișiere NEF RAW de circa 30 MB.
   - Pentru o previzualizare folosește `https://drive.google.com/thumbnail?id=<ID>&sz=w2000`.
@@ -92,4 +93,14 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
   - Proiectul a fost mutat în acest folder.
 - 2026-12-08: filmul din hero e gata (roadmap 2): montaj desktop 3:2 și mobil 9:16, doar cor și dirijor, pornește după încărcare, viteză 0,7×; publicat în artifact.
 - 2026-12-08 (seara): textele redactate de utilizator în Claude Doc https://claude.ai/artifact/ApB2NYQLGEnXgEywWB24qR aplicate în index.html (backup `_video/index.before-texte.html`) și publicate în artifact.
+- 2026-12-13: cântarea integrală (IMG_9683+9684 din ~/Downloads, 12.12) unită cu topire 0,3 s la 0:45, reverb de capelă (IR sintetic 2,3 s, ~−10 dB), −16 LUFS → `video/cantare-1080.mp4|webm`, `cantare-720.mp4`, poster; master în scratchpad. De decis: hero mut + „Ascultă” sau secțiune video; compresie (127 MB e prea mult).
+- 2026-12-13 (seara): montaj v2 `_video/montaj-v2.mp4` — stabilizat din 4K (OpenCV, scratchpad stab.py), reverb mai mult (2,8 s, wet 0,42), fragmentele păstrate de utilizator + acoperiri mute din IMG_9680–9692 (fără 9679 strâmb, 9691 selfie). Așteaptă feedback; exporturile LP după aprobare.
+- 2026-12-14: montaj v3 `_video/montaj-v3-kodak80.mp4` — look „Film Kodak” la 80% (comparația look-urilor în `_video/looks/`), clipurile verticale decupate corect în 16:9 (nu mai sunt turtite). Așteaptă feedback.
+- 2026-12-14: montaj v4 `_video/montaj-v4-kodak80.mp4` — stabilizare mai puternică (cântarea: zoom 1,25 din 4K, netezire ~2,5 s; acoperiri: ~1 s, limitare moale la margine), Kodak 80%. Așteaptă feedback.
+- 2026-12-14: utilizatorul renunță la filmul integral; nou: `_video/repetitie-60s.mp4` — buclă de 60 s DOAR din filmări orizontale în original (IMG_9682/83/84/85), pe finalul cântării (1:48–2:49 din mixul cu reverb), tăieturi pe ritm, Kodak 80%, intrare/ieșire în negru. Planurile cu corul care cântă sunt sincronizate cu sunetul. Așteaptă feedback.
+- 2026-12-14: **videoclip final** `_video/Lumina-cantare-final.mp4` (2:53, 179 MB): toată cântarea, imagine DOAR din cele 10 fragmente alese de utilizator (0:00–0:11, 0:19–0:25, 0:56–1:00, 0:29–0:35, 1:22–1:26, 1:10–1:15, 1:30–1:33, 1:35–1:42, 1:50–1:57, 2:12–2:16), încetinite 0,5× (sursa 60 fps), 26 de planuri fără unghiuri repetate alături, stabilizare foarte tare (zoom 1,35 din 4K), Kodak intens + strălucire fină, reverb 3,2 s. Exporturile web — după aprobare.
+- 2026-12-14: la cererea utilizatorului (fără încetinire) → `_video/Lumina-cantare-final-1x.mp4`: aceleași fragmente la viteză normală, 52 de planuri, același fragment revine după ≥13 s, același plan după ≥30 s. Varianta 0,5× rămâne `Lumina-cantare-final.mp4`.
+- 2026-12-14: corectat bug de stabilizare (margini în oglindă: limita de decupare era calculată greșit) → fragmente restabilizate, verificare automată 0 cadre cu margine goală, `Lumina-cantare-final-1x.mp4` refăcut.
+- 2026-12-14: scoase la cerere momentele 0:23,9–0:25 și 2:15–2:16 din fragmente (peste tot); `Lumina-cantare-final-1x.mp4` refăcut (54 planuri). Config montaj: scratchpad plan_1x.py.
+- 2026-12-14: hero nou — bucla din fragmente + buton „Ascultă-ne” cu audio separat; filmul nu mai e alb-negru și nici încetinit (CSS: filtru doar brightness .9, nuanța de noapte soft-light .35). Verificat la 1440 și 375 px. Backup `_video/index.before-ascultane.html`. Artifactul NU e republicat încă.
 - Următorul pas: conținutul real (roadmap 1).
