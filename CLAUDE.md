@@ -36,19 +36,20 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
 
 ## Structura
 - `index.html` este pagina (modelul G2), cu tot CSS-ul și JS-ul în interior.
-- `img/` conține fotografiile de la repetiții, JPEG de 1800 px, previzualizări din Drive. Lista de mai jos spune ce arată fiecare.
+- `img/` conține fotografiile (din 14.12: mapa Drive 1MXzCwBbK6OdLvc3f-Z5lmYJ9Zs4Pj5sK — poze Nikon + cadre din clipuri). În HTML au `?v=5` (galeria `?v=6`) ca browserele să nu țină pozele vechi. Pozele vechi: `_video/img-vechi/`.
 
-  | Fișier | Ce arată |
-  |---|---|
-  | `cor-dirijor` | dirijorul, cu spatele, în fața corului |
-  | `cor-aproape` | corul, de aproape |
-  | `cor-repetitie` | repetiția |
-  | `dirijor` | dirijorul |
-  | `foi` | partiturile, cu copiii (portret) |
-  | `pian` | la pian (portret) |
-  | `pian-voci` | repetiție la pian |
-  | `copii` | copiii |
-  | `scena` | corul pe scenă |
+  | Fișier | Ce arată | Sursa |
+  |---|---|---|
+  | `cor-repetitie` | corul și orchestra pe scenă, plan larg de sus (cartonașul 1) | Z62_0822.NEF |
+  | `pian-voci` | partitura de pian „Din Scriptură cunoaștem” (Repertoriul) | captură trimisă de utilizator |
+  | `copii` | dirijorul din lateral cu orchestra și corul (cartonașul 3) | ~/Downloads/IMG_1207.HEIC |
+  | `scena` | mâna contrabasistului pe corzi (Invitați-ne) | cadru 4K din IMG_9684.MOV la 16,03 s |
+  | `cor-dirijor` | dirijorul, din față (galerie) | cadru din DSC_0861.MP4 |
+  | `pian` | violoncelista (galerie; numele fișierului a rămas) | cadru din DSC_0891.MP4 |
+  | `cor-aproape` | o solistă a corului cu microfon (galerie) | DSC_0867.JPG |
+  | `g-ansamblu`, `g-pian`, `g-copii`, `g-flaut`, `g-viori` | carusel: tot ansamblul (IMG_1214), pian (DSC_0856), corul de copii (IMG_1166), flautul (cadru 4K IMG_9684 la 39,87 s), viorile (DSC_0879) | Drive + Descărcări |
+  | `g-soliste`, `g-orchestra` | scoase din galerie la cerere, nefolosite | — |
+  | `dirijor`, `foi` | vechi, nefolosite | — |
 - `video/` conține filmul din hero: buclă de 53,9 s, fără sunet, la viteză normală, din cele 10 fragmente alese de utilizator din cântarea de la repetiția din 12.12 (IMG_9683/84), stabilizate, look Kodak; trecerea sfârșit→început e o topire de 1 s.
   - `hero-3x2` = desktop 1280×720 (numele vechi a rămas), `hero-9x16` = mobil 540×960 (decupaj central). MP4 + WebM + poster JPEG.
   - `ascultane.m4a` = cântarea întreagă cu reverb de capelă (2:53, AAC 128k), pornită de butonul „Ascultă-ne” din hero, independent de film (fade-in 1,2 s, „Pauză” oprește).
@@ -103,4 +104,9 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
 - 2026-12-14: corectat bug de stabilizare (margini în oglindă: limita de decupare era calculată greșit) → fragmente restabilizate, verificare automată 0 cadre cu margine goală, `Lumina-cantare-final-1x.mp4` refăcut.
 - 2026-12-14: scoase la cerere momentele 0:23,9–0:25 și 2:15–2:16 din fragmente (peste tot); `Lumina-cantare-final-1x.mp4` refăcut (54 planuri). Config montaj: scratchpad plan_1x.py.
 - 2026-12-14: hero nou — bucla din fragmente + buton „Ascultă-ne” cu audio separat; filmul nu mai e alb-negru și nici încetinit (CSS: filtru doar brightness .9, nuanța de noapte soft-light .35). Verificat la 1440 și 375 px. Backup `_video/index.before-ascultane.html`. Artifactul NU e republicat încă.
+- 2026-12-14: hero pe toată înălțimea ecranului (100svh); varianta cu film pe toată lățimea RESPINSĂ (rămâne filmul în dreapta). Text hero redesenat: eticheta „Turneu de Crăciun” cu linie aurie, LUMINA 900 foarte mare, „S-A ARĂTAT” subțire, spațiat, auriu, aliniat la lățimea lui LUMINA, subtitlu fără majuscule, butoane mai mari. Backup `_video/index.before-hero-text.html`. Nepublicat încă.
+- 2026-12-14: anulate schimbările de hero (rămâne versiunea live df1eaff); pozele înlocuite cu cele noi din Drive (vezi tabelul). Nepublicat încă.
+- 2026-12-14: concertele reale: Sipoteni 26.12, Călărași 27.12 ora 16:00, Vărzărești 8.01, Horodiște 9.01, Bărboieni 10.01 (orele celorlalte și sălile = „în curând”). Fiecare rând se deschide (details/summary) cu data, ora, locația + link hartă, telefon (încă de exemplu). Backup `_video/index.before-concerte.html`. Nepublicat.
+- 2026-12-14: galeria „De la repetiții” are 9 poze (3×3 pe desktop, 2 coloane pe telefon, ultima pe toată lățimea). Nepublicat.
+- 2026-12-14: galeria e acum carusel: 8 poze (ansamblul primul, fără soliste/orchestră, + flautul), alunecă singur încet, se oprește la hover/atingere/focus, săgeți ← →, tragere cu mouse-ul, swipe, buclă fără capăt (setul e dublat, copia aria-hidden), static la reduced-motion; se întinde până la marginea dreaptă (html,body overflow-x:clip). Backup `_video/index.before-carusel.html`. Nepublicat.
 - Următorul pas: conținutul real (roadmap 1).

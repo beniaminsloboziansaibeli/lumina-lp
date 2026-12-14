@@ -114,15 +114,24 @@ body.locked{overflow:hidden}
 .big h2{font-weight:800;font-size:clamp(36px,4.4vw,56px);text-transform:uppercase;margin-bottom:10px}
 .big>p{margin:0 0 20px}
 .gigs{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
-.gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);transition:background .2s}
+.gigs>li{border-bottom:1px solid var(--hair)}
+.gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;transition:background .2s;cursor:pointer;list-style:none}
+.gig::-webkit-details-marker{display:none}
+details[open]>.gig{background:linear-gradient(90deg,rgba(233,211,166,.35),transparent)}
+.gig .more{font-weight:700;font-size:14px;white-space:nowrap}
+.gig .more::after{content:"↘";display:inline-block;margin-left:6px;transition:transform .3s}
+details[open] .more::after{transform:rotate(180deg)}
+.gig:hover .more{color:var(--steel)}
+.gd{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 20px;margin:0;padding:6px 0 24px}
+.gd dt{font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding-top:3px}
+.gd dd{margin:0;font-size:16px}
+.gd a{font-weight:700;color:var(--steel)}
+.soon{font-style:normal;color:var(--mut)}
 .gig:hover{background:linear-gradient(90deg,rgba(233,211,166,.35),transparent)}
 .gig b{font-weight:800;font-size:22px;text-transform:uppercase}
 .gig .c{font-weight:700;font-size:18px}
 .gig .c span{font-weight:400;color:var(--mut);font-size:15px}
 .gig .v{color:var(--mut)}
-.gig a{font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
-.gig a::after{content:" ↘"}
-.gig a:hover{color:var(--steel)}
 
 /* snow edges: page colour drifts over dark bands */
 .band-top,.band-bot{position:absolute;left:0;width:100%;height:clamp(22px,3vw,44px);z-index:3;display:block}
@@ -143,8 +152,18 @@ body.locked{overflow:hidden}
 .pc b{font-weight:700}
 .pc span{color:var(--mut);white-space:nowrap}
 
-.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,30px);margin-top:32px}
-.vids figure{margin:0;position:relative}
+.car{position:relative;margin-top:32px;margin-right:calc(-1*(max((100vw - 1180px)/2,0px) + max(4vw,18px)))}
+html,body{overflow-x:clip}
+.car-ctl{padding-right:max(4vw,18px)}
+.vids{display:flex;gap:clamp(18px,2.2vw,30px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:10px 6px 52px;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.vids::-webkit-scrollbar{display:none}
+.vids.drag{cursor:grabbing}
+.vids figure{margin:0;position:relative;flex:0 0 clamp(200px,21vw,290px);user-select:none}
+.vids figure:nth-child(even){transform:translateY(34px)}
+.car-ctl{display:flex;align-items:center;gap:14px;justify-content:flex-end;margin-top:-6px}
+.car-ctl i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--hair))}
+.car-b{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--ink);font:500 18px/1 "Red Hat Display",sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.car-b:hover{background:var(--gold);color:#fff}
 .vids .fr{position:relative;overflow:hidden;background:#fff;padding:8px;box-shadow:0 18px 40px -18px rgba(22,32,47,.45),0 2px 6px rgba(22,32,47,.06);transition:transform .4s,box-shadow .4s}
 .vids img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:saturate(.95);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .vids figure:hover .fr{transform:translateY(-4px);box-shadow:0 26px 50px -20px rgba(22,32,47,.5)}
@@ -162,7 +181,7 @@ footer{background:var(--night);color:#9FB0C3;font-size:13px;padding:22px 0}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
-@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);gap:16px}.rail i{display:none}.rail b{padding-left:0}.gig{grid-template-columns:100px minmax(0,1fr) auto}.gig .v{display:none}.mission .aims{grid-template-columns:minmax(0,1fr)}.vids{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vids figure:last-child{grid-column:1/-1}.vids figure:last-child img{aspect-ratio:16/9}}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr);gap:16px}.rail i{display:none}.rail b{padding-left:0}.gig{grid-template-columns:100px minmax(0,1fr) auto}.gig .v{display:none}.gd{grid-template-columns:100px minmax(0,1fr)}.mission .aims{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
   .nav{display:none}.util{display:none}
   .burger{display:block}
@@ -171,9 +190,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .rays{left:60%;top:45%}
   .cards,.prog,.phs{grid-template-columns:minmax(0,1fr)}
   .card .body{width:90%;margin-top:-46px}
-  .gig{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.gig b{grid-column:1/-1;font-size:18px}
+  .gig{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.gig b{grid-column:1/-1;font-size:18px}.gd{grid-template-columns:minmax(0,1fr);gap:2px}.gd dd{margin-bottom:10px}
   .pc{flex-direction:column;gap:0}
-  .vids{grid-template-columns:minmax(0,1fr)}.vids img,.vids figure:last-child img{aspect-ratio:4/3}
+  .vids figure{flex-basis:62vw}.vids figure:nth-child(even){transform:translateY(22px)}.vids .fr{padding:5px}.vids figcaption{font-size:11.5px;margin-top:10px;gap:8px}.vids figcaption::before{width:14px}
 }
 @media(prefers-reduced-motion:reduce){.rays,.stars,.listen .eq i{animation:none!important}canvas.snow{display:none}html{scroll-behavior:auto}.menu,.burger span{transition:none}}
 </style>
@@ -220,18 +239,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <section class="sec" id="despre">
   <div class="rail"><b>Despre noi</b><i></i></div>
   <div class="cards">
-    <article class="card"><div class="ph"><img src="img/cor-repetitie.jpg" alt="Dirijorul și corul la repetiție"></div><div class="body"><h3>Cine suntem<span>Cor de copii și orchestră de cameră</span></h3><p>De câteva luni bune ne adunăm săptămânal să învățăm cântece și colinde, prin jocuri, activități și repetiții.</p><p>Iar în ajunul Anului Nou pornim la colindat prin biserici și săli de cultură, ca să aducem zâmbete atât copiilor, cât și celor mari.</p><a class="rm" href="#misiune">Citește mai mult</a></div></article>
-    <article class="card"><div class="ph"><img src="img/pian-voci.jpg" alt="Repetiție la pian"></div><div class="body"><h3>Repertoriul<span>Colind</span></h3><p>Avem cântece compuse și aranjate chiar de noi, special pentru cei mici, dedicate Nașterii Domnului.</p><a class="rm" href="#program">Vezi programul</a></div></article>
-    <article class="card"><div class="ph"><img src="img/copii.jpg" alt="Copiii în pauză"></div><div class="body"><h3>Copiii<span>La repetiții</span></h3><p>Fiecare copil învață să cânte într-un ansamblu adevărat, alături de o orchestră.</p><a class="rm" href="#galerie">Fotografii</a></div></article>
-    <article class="card"><div class="ph"><img src="img/scena.jpg" alt="Corul pe scenă"></div><div class="body"><h3>Invitați-ne<span>În orașul vostru</span></h3><p>Vrem să ajungem cu muzică de Nașterea Domnului cât mai departe. Sunați-ne și găsim împreună o dată.</p><a class="rm" href="#contact">Telefoane</a></div></article>
+    <article class="card"><div class="ph"><img src="img/cor-repetitie.jpg?v=5" alt="Corul și orchestra pe scenă, cu dirijorul"></div><div class="body"><h3>Cine suntem<span>Cor de copii și orchestră de cameră</span></h3><p>De câteva luni bune ne adunăm săptămânal să învățăm cântece și colinde, prin jocuri, activități și repetiții.</p><p>Iar în ajunul Anului Nou pornim la colindat prin biserici și săli de cultură, ca să aducem zâmbete atât copiilor, cât și celor mari.</p><a class="rm" href="#misiune">Citește mai mult</a></div></article>
+    <article class="card"><div class="ph"><img src="img/pian-voci.jpg?v=5" alt="Partitura de pian a colindului „Din Scriptură cunoaștem”"></div><div class="body"><h3>Repertoriul<span>Colind</span></h3><p>Avem cântece compuse și aranjate chiar de noi, special pentru cei mici, dedicate Nașterii Domnului.</p><a class="rm" href="#program">Vezi programul</a></div></article>
+    <article class="card"><div class="ph"><img src="img/copii.jpg?v=5" alt="Dirijorul cu orchestra și corul la repetiție"></div><div class="body"><h3>Copiii<span>La repetiții</span></h3><p>Fiecare copil învață să cânte într-un ansamblu adevărat, alături de o orchestră.</p><a class="rm" href="#galerie">Fotografii</a></div></article>
+    <article class="card"><div class="ph"><img src="img/scena.jpg?v=5" alt="Mâna contrabasistului pe corzi"></div><div class="body"><h3>Invitați-ne<span>În orașul vostru</span></h3><p>Vrem să ajungem cu muzică de Nașterea Domnului cât mai departe. Sunați-ne și găsim împreună o dată.</p><a class="rm" href="#contact">Telefoane</a></div></article>
   </div>
 </section>
 
 <section class="sec" id="concerte">
   <div class="rail"><b>Concerte</b><i></i></div>
   <div class="big">
-    <h2>Decembrie 2026</h2>
-    <p>Cinci seri de muzică creștină în săli și biserici. <span class="note">Date și săli de exemplu.</span></p>
+    <h2>Decembrie – ianuarie</h2>
+    <p>Cinci seri de muzică creștină în săli și biserici. Apăsați pe un concert pentru detalii.</p>
     <ul class="gigs" id="gigs"></ul>
   </div>
 </section>
@@ -255,7 +274,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 <section class="sec" id="galerie">
   <div class="rail"><b>Galerie</b><i></i></div>
-  <div class="big"><h2>De la repetiții</h2><p>Câteva clipe din toamna aceasta.</p><a class="btn" href="#top">Vezi filmul</a><div class="vids" id="vids"></div></div>
+  <div class="big"><h2>De la repetiții</h2><p>Câteva clipe din toamna aceasta.</p><a class="btn" href="#top">Vezi filmul</a><div class="car"><div class="vids" id="vids" aria-label="Fotografii de la repetiții" role="region" tabindex="0"></div><div class="car-ctl"><i></i><button class="car-b prev" type="button" aria-label="Poza anterioară">←</button><button class="car-b next" type="button" aria-label="Poza următoare">→</button></div></div></div>
 </section>
 </main>
 
@@ -269,11 +288,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 <script>
 {
-  const gigs=[['26 dec','sâmbătă','Sipoteni','Casa de Rugăciune','16:00'],['27 dec','duminică','Călărași','Casa de Cultură','16:00'],['19 dec','sâmbătă','Cahul','Casa de Cultură','17:00'],['20 dec','duminică','Orhei','Centrul Cultural','16:00'],['22 dec','marți','Ungheni','Palatul de Cultură','18:30']];
-  document.getElementById('gigs').innerHTML=gigs.map(g=>`<li class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}, ${g[4]}</span></span><span class="v">${g[3]}</span><a href="#contact">Detalii</a></li>`).join('');
+  /* concerts: [short date, weekday, place, full date, time or '' (= în curând)] */
+  const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026',''],['27 dec','duminică','Călărași','27 decembrie 2026','16:00'],['8 ian','vineri','Vărzărești','8 ianuarie 2027',''],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','']];
+  const soon='<em class="soon">în curând</em>';
+  document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[2]}, Republica Moldova · sala exactă ${soon} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g[2]+', Republica Moldova')}" target="_blank" rel="noopener">vezi pe hartă</a></dd><dt>Telefon</dt><dd><a href="tel:+37360000001">+373 60 000 001</a> <span class="note">(număr de exemplu)</span></dd></dl></details></li>`).join('');
   const parts=[['Partea întâi',[['Adeste fideles','J. F. Wade'],['Pastorale, op. 6 nr. 8','A. Corelli'],['O, ce veste minunată','colind'],['Gloria in excelsis Deo','A. Vivaldi']]],['Partea a doua',[['Florile dalbe','colind'],['Stille Nacht','F. X. Gruber'],['Hallelujah','G. F. Händel']]]];
   document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part"><h3>${p[0]}</h3>${p[1].map(x=>`<div class="pc"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
-  document.getElementById('vids').innerHTML=[['cor-dirijor','Dirijorul și corul'],['pian','La pian'],['cor-aproape','Corul aproape']].map(v=>`<figure><div class="fr"><img src="img/${v[0]}.jpg" alt="${v[1]}" loading="lazy"></div><figcaption>${v[1]}</figcaption></figure>`).join('');
+  /* gallery carousel: slow drift, pauses on hover/touch/focus, arrows, mouse drag; still for reduced motion */
+  {
+    const P=[['g-ansamblu','Tot ansamblul'],['cor-dirijor','Dirijorul'],['g-pian','La pian'],['g-copii','Corul de copii'],['pian','Violoncelul'],['g-flaut','Flautul'],['g-viori','Viorile'],['cor-aproape','O solistă a corului']];
+    const fig=(v,d)=>`<figure${d?' aria-hidden="true"':''}><div class="fr"><img src="img/${v[0]}.jpg?v=6" alt="${d?'':v[1]}" loading="lazy" draggable="false"></div><figcaption>${v[1]}</figcaption></figure>`;
+    const tr=document.getElementById('vids');tr.innerHTML=P.map(v=>fig(v)).join('')+P.map(v=>fig(v,1)).join('');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos=0,hold=0,hover=false,vis=false,last=0;
+    const half=()=>tr.children[P.length].offsetLeft-tr.children[0].offsetLeft;
+    const wrap=()=>{const h=half();if(pos>=h)pos-=h;else if(pos<0)pos+=h;tr.scrollLeft=pos};
+    const pause=ms=>{hold=performance.now()+ms};
+    const tick=t=>{const dt=last?Math.min(t-last,50):16;last=t;if(vis&&!still&&!hover&&t>hold){pos+=dt*.032;wrap()}requestAnimationFrame(tick)};
+    tr.addEventListener('scroll',()=>{if(Math.abs(tr.scrollLeft-pos)>1){pos=tr.scrollLeft;if(pos>=half()||pos<=0)wrap()}},{passive:true});
+    tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+    tr.addEventListener('pointerleave',()=>{hover=false;pause(800)});
+    tr.addEventListener('touchstart',()=>pause(4000),{passive:true});
+    tr.addEventListener('focusin',()=>{hover=true});tr.addEventListener('focusout',()=>{hover=false});
+    let dx=null,sl=0;
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag')});
+    addEventListener('pointermove',e=>{if(dx===null)return;pos=sl-(e.clientX-dx);wrap()});
+    addEventListener('pointerup',()=>{if(dx===null)return;dx=null;tr.classList.remove('drag');pause(1500)});
+    const by=n=>{pause(5000);const w=tr.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap);if(pos+n*w<0){pos+=half();tr.scrollLeft=pos}tr.scrollBy({left:n*w,behavior:still?'auto':'smooth'})};
+    document.querySelector('.car-b.prev').addEventListener('click',()=>by(-1));
+    document.querySelector('.car-b.next').addEventListener('click',()=>by(1));
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
+    new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(tr);
+    requestAnimationFrame(tick);
+  }
 
   /* mobile menu */
   const btn=document.querySelector('.burger'),menu=document.getElementById('menu');
