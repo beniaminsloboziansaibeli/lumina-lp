@@ -1,6 +1,6 @@
 # Lumina s-a arătat · landing page
 
-Acesta e site-ul de prezentare al turneului de Crăciun „Lumina s-a arătat” (decembrie 2026), cu un cor de copii și o orchestră de cameră.
+Acesta e site-ul de prezentare al turneului de Crăciun „Lumina s-a arătat” (decembrie 2026), cu un cor de copii și un ansamblu de cameră.
 
 Pagina spune cine suntem, ce misiune avem, unde și când sunt concertele, ce e în program, și ne arată în fotografii și film. Limba este româna; mai târziu se adaugă și rusa.
 
@@ -26,7 +26,8 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
    - Stil nobil, elegant, contemporan, de iarnă.
    - **Fără cifre sau statistici.**
    - **La contact apar doar numere de telefon.**
-   - Datele, programul și telefoanele rămân marcate „de exemplu” până vin cele reale.
+   - Spunem **„ansamblu de cameră”**, niciodată „orchestră”.
+   - Datele și telefoanele sunt reale (din 14.12); programul rămâne marcat „de exemplu” până vine cel real.
 6. **Tipografie.**
    - „s-a arătat” nu se rupe niciodată la cratimă (`white-space: nowrap`).
    - Orice font nou se testează cu ă â î ș ț, și la majuscule.
@@ -111,4 +112,6 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
 - 2026-12-14: galeria e acum carusel: 8 poze (ansamblul primul, fără soliste/orchestră, + flautul), alunecă singur încet, se oprește la hover/atingere/focus, săgeți ← →, tragere cu mouse-ul, swipe, buclă fără capăt (setul e dublat, copia aria-hidden), static la reduced-motion; se întinde până la marginea dreaptă (html,body overflow-x:clip). Backup `_video/index.before-carusel.html`. Nepublicat.
 - 2026-12-14: scos rândul de sus din hero (RO|RU, Despre noi, Contact); meniul aliniat cu logo-ul. **Publicat** pe GitHub Pages (commit-uri 05d80c5 + cb3eb15): poze noi, concerte reale, carusel, fără rândul de sus. Rămân de primit: orele și sălile, telefonul real.
 - 2026-12-14: locații: Sipoteni = Biserica Creștină Evanghelică Baptistă (maps.app.goo.gl/ZixfKfWYvopzWpYKA), Călărași = Casa de Cultură (maps.app.goo.gl/3uBCNJ6KiNC4hiUM7), Vărzărești = punct pe hartă (maps.app.goo.gl/X1zoXeXQjF8h2qAA9); Horodiște, Bărboieni = în curând. Galerie: „Câteva clipe de la pregătirile noastre.” Nepublicat.
+- 2026-12-14: terminologie: „ansamblu de cameră”, nu „orchestră”, peste tot pe site (cerința utilizatorului). Hero: „Atmosferă cu un cor de copii și ansamblu de cameră”.
+- 2026-12-14: telefoane reale: +373 67 445 911 (informații despre concerte, și în detaliile concertelor), +373 61 016 089 (invitații în orașul vostru); mențiunea „de exemplu” scoasă.
 - Următorul pas: conținutul real (roadmap 1).
