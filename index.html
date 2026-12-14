@@ -273,7 +273,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 <section class="sec" id="galerie">
   <div class="rail"><b>Galerie</b><i></i></div>
-  <div class="big"><h2>De la repetiții</h2><p>Câteva clipe din toamna aceasta.</p><a class="btn" href="#top">Vezi filmul</a><div class="car"><div class="vids" id="vids" aria-label="Fotografii de la repetiții" role="region" tabindex="0"></div><div class="car-ctl"><i></i><button class="car-b prev" type="button" aria-label="Poza anterioară">←</button><button class="car-b next" type="button" aria-label="Poza următoare">→</button></div></div></div>
+  <div class="big"><h2>De la repetiții</h2><p>Câteva clipe de la pregătirile noastre.</p><a class="btn" href="#top">Vezi filmul</a><div class="car"><div class="vids" id="vids" aria-label="Fotografii de la repetiții" role="region" tabindex="0"></div><div class="car-ctl"><i></i><button class="car-b prev" type="button" aria-label="Poza anterioară">←</button><button class="car-b next" type="button" aria-label="Poza următoare">→</button></div></div></div>
 </section>
 </main>
 
@@ -287,10 +287,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 
 <script>
 {
-  /* concerts: [short date, weekday, place, full date, time or '' (= în curând)] */
-  const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026',''],['27 dec','duminică','Călărași','27 decembrie 2026','16:00'],['8 ian','vineri','Vărzărești','8 ianuarie 2027',''],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','']];
+  /* concerts: [short date, weekday, place, full date, time ('' = în curând), venue ('' = în curând), map link] */
+  const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026','','Biserica Creștină Evanghelică Baptistă','https://maps.app.goo.gl/ZixfKfWYvopzWpYKA'],['27 dec','duminică','Călărași','27 decembrie 2026','16:00','Casa de Cultură','https://maps.app.goo.gl/3uBCNJ6KiNC4hiUM7'],['8 ian','vineri','Vărzărești','8 ianuarie 2027','','','https://maps.app.goo.gl/X1zoXeXQjF8h2qAA9'],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027','','',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','','','']];
   const soon='<em class="soon">în curând</em>';
-  document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[2]}, Republica Moldova · sala exactă ${soon} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(g[2]+', Republica Moldova')}" target="_blank" rel="noopener">vezi pe hartă</a></dd><dt>Telefon</dt><dd><a href="tel:+37360000001">+373 60 000 001</a> <span class="note">(număr de exemplu)</span></dd></dl></details></li>`).join('');
+  document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[6]?`${g[5]?g[5]+', ':''}${g[2]} · <a href="${g[6]}" target="_blank" rel="noopener">vezi pe hartă</a>`:soon}</dd><dt>Telefon</dt><dd><a href="tel:+37360000001">+373 60 000 001</a> <span class="note">(număr de exemplu)</span></dd></dl></details></li>`).join('');
   const parts=[['Partea întâi',[['Adeste fideles','J. F. Wade'],['Pastorale, op. 6 nr. 8','A. Corelli'],['O, ce veste minunată','colind'],['Gloria in excelsis Deo','A. Vivaldi']]],['Partea a doua',[['Florile dalbe','colind'],['Stille Nacht','F. X. Gruber'],['Hallelujah','G. F. Händel']]]];
   document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part"><h3>${p[0]}</h3>${p[1].map(x=>`<div class="pc"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
   /* gallery carousel: slow drift, pauses on hover/touch/focus, arrows, mouse drag; still for reduced motion */
