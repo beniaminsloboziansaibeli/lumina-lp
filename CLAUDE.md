@@ -116,4 +116,5 @@ Site-ul de partituri al orchestranților e un proiect separat, în `~/Desktop/lu
 - 2026-12-14: telefoane reale: +373 67 445 911 (informații despre concerte, și în detaliile concertelor), +373 61 016 089 (invitații în orașul vostru); mențiunea „de exemplu” scoasă.
 - 2026-12-14: domeniu (roadmap 6): toate numele verificate sunt libere; recomandat luminacraciun.org la Porkbun (~7 $ primul an, ~12 $ reînnoire); .md = 450 lei/an la nic.md. Așteaptă alegerea și cumpărarea de către utilizator.
 - 2026-12-14: SEO (roadmap 5): meta description, canonical, Open Graph + Twitter card; banner `img/og-banner.jpg` 1200×630 (sursa `_video/og/banner.html`, randat cu Chrome headless). Nepublicat.
+- 2026-12-14: **domeniul luminasaaratat.md** (nic.md, 450 lei/an, expiră 2027-12-14; DNS la Cloudflare Free: danica/houston.ns.cloudflare.com, 4 A 185.199.108–111.153 + CNAME www, toate DNS only); GitHub Pages cu CNAME + HTTPS obligatoriu, certificat emis; github.io redirecționează spre domeniu. Publicat (commit-uri bad2a92 + ad87840).
 - Următorul pas: conținutul real (roadmap 1).
