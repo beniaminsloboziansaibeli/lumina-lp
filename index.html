@@ -26,10 +26,10 @@
 /* VOICE modern, luminous, serious — G, but on a clear winter night
    IDEA starlight breaking out behind a single figure; frost instead of warmth, one silver-ice tag
    PICTURE the rehearsal film tinted cold blue, starlight rays, sparse snow; cards whose frosted-glass text block bites into the photo
-   COLOUR night #111B2E hero/bands with a warm candle glow, ivory-snow #F5F1EA page, champagne gold #C9A465 accent beside ice #B7CFE0, steel #2F5878 buttons, ink #16202F
+   COLOUR night #111B2E hero/bands with a warm candle glow, ivory-snow #F5F1EA page, champagne gold #BCA683 accent beside ice #B7CFE0, steel #2F5878 buttons, ink #16202F
    TYPE Red Hat Display (full Romanian diacritics): heavy caps for titles, light caps for subtitles, regular for text
    LAYOUT laptop: label rail with ice line on the left, two-column cards; phone: rail label above, one column, slide-in menu */
-:root{color-scheme:light;--fr:#F5F1EA;--fr2:#FBF8F3;--ink:#16202F;--mut:#62666F;--night:#111B2E;--night2:#16223A;--ice:#B7CFE0;--ice2:#E3ECF2;--sil:#D5DFE8;--steel:#2F5878;--hair:#DCD3C5;--gold:#C9A465;--gold2:#E9D3A6}
+:root{color-scheme:light;--fr:#F5F1EA;--fr2:#FBF8F3;--ink:#16202F;--mut:#62666F;--night:#111B2E;--night2:#16223A;--ice:#B7CFE0;--ice2:#E3ECF2;--sil:#D5DFE8;--steel:#2F5878;--hair:#DCD3C5;--gold:#BCA683;--gold2:#E4D8C2;--red:#D8434E}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:400 15.5px/1.65 "Red Hat Display",system-ui,sans-serif;overflow-x:clip;
@@ -42,11 +42,11 @@ h1,h2,h3{margin:0;line-height:1.05}
 .nw{white-space:nowrap}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:min(92svh,780px);min-height:560px;background:radial-gradient(560px 460px at 55% 48%,rgba(233,190,120,.30),transparent 70%),radial-gradient(900px 700px at 58% 45%,#1E3050 0,var(--night) 60%,#0A1120 100%);color:#fff;overflow:hidden}
+.hero{position:relative;height:min(92svh,780px);min-height:560px;background:radial-gradient(560px 460px at 55% 48%,rgba(225,200,160,.18),transparent 70%),radial-gradient(900px 700px at 58% 45%,#1E3050 0,var(--night) 60%,#0A1120 100%);color:#fff;overflow:hidden}
 .rays{position:absolute;left:55%;top:48%;width:1400px;height:1400px;transform:translate(-50%,-50%);
-  background:repeating-conic-gradient(from 0deg,rgba(240,224,192,.22) 0deg .35deg,transparent .35deg 3deg,rgba(207,226,240,.10) 3deg 3.25deg,transparent 3.25deg 6deg);
+  background:repeating-conic-gradient(from 0deg,rgba(236,228,212,.18) 0deg .35deg,transparent .35deg 3deg,rgba(207,226,240,.10) 3deg 3.25deg,transparent 3.25deg 6deg);
   -webkit-mask:radial-gradient(circle,transparent 70px,#000 110px,#000 230px,transparent 560px);mask:radial-gradient(circle,transparent 70px,#000 110px,#000 230px,transparent 560px);animation:spin 160s linear infinite}
-.rays::after{content:"";position:absolute;inset:43%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.6),rgba(233,190,120,.18) 45%,transparent 70%)}
+.rays::after{content:"";position:absolute;inset:43%;border-radius:50%;background:radial-gradient(circle,rgba(255,244,226,.5),rgba(225,200,160,.11) 45%,transparent 70%)}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 .stars{position:absolute;inset:0;pointer-events:none;opacity:.7;
   background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 8%,#dbe9f5 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 44%,#cfe2f0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 33% 52%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 19% 63%,#dbe9f5 50%,transparent 51%),radial-gradient(1px 1px at 47% 12%,#fff 50%,transparent 51%);
@@ -56,7 +56,7 @@ h1,h2,h3{margin:0;line-height:1.05}
 .reel img,.reel video{position:absolute;right:0;top:0;width:68%;height:100%;object-fit:cover;filter:brightness(.9);opacity:.92;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
 .reel video{opacity:0;transition:opacity 1.4s ease}.reel.on video{opacity:.92}
 /* light night tint so the film sits in the hero palette */
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#C79A5E 0,#3A5A86 45%,#121D33 80%);mix-blend-mode:soft-light;opacity:.35}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,#B49A78 0,#3A5A86 45%,#121D33 80%);mix-blend-mode:soft-light;opacity:.35}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,17,32,.82),transparent 55%);z-index:1}
 canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .drift{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(28px,4vw,56px);z-index:3;display:block}
@@ -71,13 +71,13 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .logo{position:absolute;left:max(4vw,18px);top:51px;z-index:5;display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;line-height:1}
 .logo svg{width:20px;height:20px;flex:none;color:var(--gold2)}
 .logo b{font:800 16px/1 "Red Hat Display",sans-serif;letter-spacing:.22em}
-.logo small{font:500 10.5px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--gold2);padding-left:12px;border-left:1px solid rgba(233,211,166,.45)}
+.logo small{font:500 10.5px/1 "Red Hat Display",sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;color:var(--gold2);padding-left:12px;border-left:1px solid rgba(228,216,194,.45)}
 .logo:hover b{color:var(--gold2)}
 .cap{position:absolute;left:max(6vw,22px);right:max(4vw,18px);bottom:clamp(76px,10vw,110px);z-index:5;max-width:640px}
 .cap h1{font-weight:800;font-size:clamp(44px,6.4vw,82px);line-height:.95;text-shadow:0 0 40px rgba(159,195,222,.25)}
 .cap h1 .nw{background:linear-gradient(180deg,#fff 30%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap p{margin:8px 0 20px;font-weight:300;font-size:clamp(17px,1.8vw,22px);text-transform:uppercase;letter-spacing:.02em;color:#E4EEF6}
-.tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FBF3E4,#E2C793);color:var(--night);font-weight:700;font-size:14px;padding:7px 18px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(233,190,120,.28)}
+.tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FBF8F2,#E3D6BE);color:var(--night);font-weight:700;font-size:14px;padding:7px 18px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(225,200,160,.16)}
 .tag svg{width:13px;height:13px;flex:none}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
 .listen{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:14px;color:#fff;background:rgba(17,27,46,.35);border:1px solid rgba(207,226,240,.6);padding:6px 18px 6px 12px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
@@ -100,6 +100,16 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .menu a:hover{color:var(--gold2)}
 body.locked{overflow:hidden}
 
+/* ---------- edition III ticker: a tilted night band under the hero, big caps running sideways ---------- */
+.ticker{position:relative;z-index:6;margin:clamp(18px,3vw,40px) -3vw 0;transform:rotate(-2deg);background:var(--night);color:#fff;overflow:hidden;box-shadow:0 24px 50px -24px rgba(17,27,46,.55);border-block:1px solid rgba(183,207,224,.35)}
+.ticker .run{display:flex;width:max-content;animation:run 38s linear infinite}
+.ticker:hover .run{animation-play-state:paused}
+.ticker .set{display:flex;align-items:center;flex:none}
+.ticker span{font-weight:800;font-size:clamp(38px,6.2vw,96px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;padding:clamp(14px,1.8vw,26px) 0}
+.ticker span.o{color:transparent;-webkit-text-stroke:1.5px var(--red)}
+.ticker svg{width:clamp(22px,3vw,44px);height:clamp(22px,3vw,44px);margin:0 clamp(20px,2.6vw,44px);color:var(--ice);flex:none}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .run{animation:none}}
 /* ---------- sections ---------- */
 .sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:clamp(60px,8vw,100px) 0 0}
 .rail b{display:block;font-weight:700;font-size:15px;padding-left:22px}
@@ -130,7 +140,7 @@ body.locked{overflow:hidden}
 .gigs>li{border-bottom:1px solid var(--hair)}
 .gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;transition:background .2s;cursor:pointer;list-style:none}
 .gig::-webkit-details-marker{display:none}
-details[open]>.gig{background:linear-gradient(90deg,rgba(233,211,166,.35),transparent)}
+details[open]>.gig{background:linear-gradient(90deg,rgba(228,216,194,.35),transparent)}
 .gig .more{font-weight:700;font-size:14px;white-space:nowrap}
 .gig .more::after{content:"↘";display:inline-block;margin-left:6px;transition:transform .3s}
 details[open] .more::after{transform:rotate(180deg)}
@@ -140,7 +150,7 @@ details[open] .more::after{transform:rotate(180deg)}
 .gd dd{margin:0;font-size:16px}
 .gd a{font-weight:700;color:var(--steel)}
 .soon{font-style:normal;color:var(--mut)}
-.gig:hover{background:linear-gradient(90deg,rgba(233,211,166,.35),transparent)}
+.gig:hover{background:linear-gradient(90deg,rgba(228,216,194,.35),transparent)}
 .gig b{font-weight:800;font-size:22px;text-transform:uppercase}
 .gig .c{font-weight:700;font-size:18px}
 .gig .c span{font-weight:400;color:var(--mut);font-size:15px}
@@ -151,12 +161,12 @@ details[open] .more::after{transform:rotate(180deg)}
 .band-top{top:-1px}
 .band-bot{bottom:-1px}
 
-.mission{margin-top:clamp(70px,9vw,110px);background:radial-gradient(420px 320px at 80% 50%,rgba(233,190,120,.18),transparent 70%),radial-gradient(800px 600px at 80% 50%,#1E3050,var(--night) 65%);color:#fff;position:relative;overflow:hidden}
+.mission{margin-top:clamp(70px,9vw,110px);background:radial-gradient(420px 320px at 80% 50%,rgba(225,200,160,.11),transparent 70%),radial-gradient(800px 600px at 80% 50%,#1E3050,var(--night) 65%);color:#fff;position:relative;overflow:hidden}
 .mission .rays{left:80%;top:50%;width:900px;height:900px;opacity:.75}
 .mission .wrap{position:relative;z-index:4;padding-top:clamp(80px,9vw,120px);padding-bottom:clamp(80px,9vw,120px)}
 .mission blockquote{margin:0;font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.05;text-transform:uppercase;max-width:17em}
 .mission .aims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px;font-weight:300;color:#DCE7F0}
-.mission .aims div{border-top:1px solid rgba(233,211,166,.35);padding-top:16px}
+.mission .aims div{border-top:1px solid rgba(228,216,194,.35);padding-top:16px}
 .mission .aims b{display:block;font-weight:700;text-transform:uppercase;font-size:15px;margin-bottom:4px;color:var(--gold2)}
 
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
@@ -209,6 +219,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 @media(prefers-reduced-motion:reduce){.rays,.stars,.listen .eq i{animation:none!important}canvas.snow{display:none}html{scroll-behavior:auto}.menu,.burger span{transition:none}}
 </style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4fd5a378-64b2-4dc2-95b8-6e65e2a1eb23" data-domains="luminasaaratat.md"></script>
+<script>if(location.hostname==='luminasaaratat.md'){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","ztfp4pj0me")}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -241,6 +253,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   </div>
   <svg class="drift" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 22 230 40 360 34S600 14 760 26 1020 46 1180 32 1360 18 1440 26V56H0Z" fill="#FBF8F3" opacity=".5"/><path d="M0 44C160 36 300 50 470 44S780 34 940 42 1240 52 1440 40V56H0Z" fill="#F5F1EA"/></svg>
 </section>
+
+<div class="ticker" role="marquee" aria-label="Lansăm ediția a III-a">
+  <div class="run" aria-hidden="true"><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div></div>
+</div>
 
 <nav class="menu" id="menu" aria-label="Meniu mobil" aria-hidden="true">
   <a href="#concerte">Concerte</a><a href="#despre">Despre noi</a><a href="#program">Program</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a>
@@ -375,6 +391,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     });
   }
 }
+/* analytics: Umami (cifre, evenimente) + Clarity (hărți termice) */
+(()=>{
+  const ev=(n,d)=>{try{window.umami&&umami.track(n,d)}catch(e){}try{window.clarity&&clarity('event',n)}catch(e){}};
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a,button');if(!a)return;
+    const h=a.getAttribute('href')||'';
+    if(a.matches('.listen'))return;
+    if(h.startsWith('tel:'))ev('Telefon',{numar:h.slice(4),loc:a.closest('#gigs')?'concert':a.closest('section,footer')?.id||'pagina'});
+    else if(h.includes('maps.app.goo.gl'))ev('Hartă',{oras:a.closest('li')?.querySelector('.c')?.firstChild?.textContent.trim()||''});
+    else if(h.startsWith('#'))ev('Meniu',{spre:h.slice(1)||'top',din:a.closest('.nav,.menu')?'meniu':a.className||'link'});
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('.listen');if(b)ev('Ascultă-ne',{stare:b.getAttribute('aria-pressed')==='true'?'oprit':'pornit'})},true);
+  document.getElementById('gigs')?.addEventListener('toggle',e=>{if(e.target.open)ev('Concert deschis',{oras:e.target.querySelector('.c')?.firstChild?.textContent.trim()||''})},true);
+  const seen=new Set();addEventListener('scroll',()=>{const d=document.documentElement,p=(scrollY+innerHeight)/d.scrollHeight*100;for(const t of [25,50,75,100])if(p>=t-1&&!seen.has(t)){seen.add(t);ev('Derulare '+t+'%')}},{passive:true});
+})();
 </script>
 </body>
 </html>
