@@ -78,7 +78,11 @@ canvas.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none
 .cap h1 .nw{background:linear-gradient(180deg,#fff 30%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cap p{margin:8px 0 20px;font-weight:300;font-size:clamp(17px,1.8vw,22px);text-transform:uppercase;letter-spacing:.02em;color:#E4EEF6}
 .tag{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#FBF8F2,#E3D6BE);color:var(--night);font-weight:700;font-size:14px;padding:7px 18px;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 8px 30px rgba(225,200,160,.16)}
-.tag svg{width:13px;height:13px;flex:none}
+.tag svg{width:14px;height:14px;flex:none}
+.tag{font-size:15px;padding:11px 22px;letter-spacing:.02em;box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 0 0 4px rgba(228,216,194,.18),0 10px 34px rgba(225,200,160,.32);transition:transform .25s,box-shadow .25s}
+.tag .ar{transition:transform .25s}
+.tag:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 0 0 5px rgba(228,216,194,.28),0 14px 40px rgba(225,200,160,.42)}
+.tag:hover .ar{transform:translateX(4px)}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
 .listen{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;font-size:14px;color:#fff;background:rgba(17,27,46,.35);border:1px solid rgba(207,226,240,.6);padding:6px 18px 6px 12px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
 .listen:hover{background:rgba(17,27,46,.6);border-color:var(--gold2)}
@@ -109,6 +113,11 @@ body.locked{overflow:hidden}
 .ticker span.o{color:transparent;-webkit-text-stroke:1.5px var(--red)}
 .ticker svg{width:clamp(22px,3vw,44px);height:clamp(22px,3vw,44px);margin:0 clamp(20px,2.6vw,44px);color:var(--ice);flex:none}
 @keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:600px){.hero{height:calc(100svh - 132px);min-height:470px}.ticker{margin-top:8px}}
+.ticker .sub{animation-duration:46s;animation-direction:reverse;border-bottom:1px solid rgba(183,207,224,.25)}
+.ticker .sub em{font-style:normal;font-weight:600;font-size:clamp(11px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:var(--ice);white-space:nowrap;padding:9px 0}
+.ticker .sub i{width:4px;height:4px;border-radius:50%;background:rgba(183,207,224,.6);margin:0 16px;flex:none}
+.ticker .sub b{width:28px;height:1px;background:var(--red);margin:0 26px;flex:none}
 @media(prefers-reduced-motion:reduce){.ticker .run{animation:none}}
 /* ---------- sections ---------- */
 .sec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:40px;padding:clamp(60px,8vw,100px) 0 0}
@@ -171,6 +180,7 @@ details[open] .more::after{transform:rotate(180deg)}
 
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .part h3{font-weight:300;font-size:20px;text-transform:uppercase;margin-bottom:8px;color:var(--steel)}
+.story{margin-top:40px;text-align:center}.story .orn{display:flex;align-items:center;gap:16px;color:var(--steel)}.story .orn i{flex:1;height:1px;background:var(--hair)}.story .orn svg{width:16px;height:16px;flex:none}.story b{display:block;margin-top:16px;font-weight:300;font-size:clamp(20px,2.3vw,28px);letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}.story em{display:block;margin-top:4px;color:var(--mut)}
 .prog.one{display:block;columns:2;column-gap:40px}.prog.one .pc{break-inside:avoid}
 .pc{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair)}
 .pc b{font-weight:700}
@@ -247,7 +257,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <h1>LUMINA<br><span class="nw">S-A ARĂTAT</span></h1>
     <p>Colinde de Crăciun interpretate de corul de copii și ansamblul de cameră</p>
     <div class="acts">
-      <a class="tag" href="#concerte"><svg aria-hidden="true"><use href="#flake"/></svg>26 decembrie – 10 ianuarie</a>
+      <a class="tag" href="#concerte"><svg aria-hidden="true"><use href="#flake"/></svg>Vezi calendarul<span class="ar" aria-hidden="true">→</span></a>
       <button class="listen" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Ascultă-ne</span></button>
     </div>
     <audio preload="none" src="video/ascultane.m4a"></audio>
@@ -255,7 +265,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <svg class="drift" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 22 230 40 360 34S600 14 760 26 1020 46 1180 32 1360 18 1440 26V56H0Z" fill="#FBF8F3" opacity=".5"/><path d="M0 44C160 36 300 50 470 44S780 34 940 42 1240 52 1440 40V56H0Z" fill="#F5F1EA"/></svg>
 </section>
 
-<div class="ticker" role="marquee" aria-label="Lansăm ediția a III-a">
+<div class="ticker" role="marquee" aria-label="Lansăm ediția a III-a. Călărași, 27 decembrie, ora 16:00">
+  <div class="run sub" aria-hidden="true"><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b></div><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b></div></div>
   <div class="run" aria-hidden="true"><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div></div>
 </div>
 
@@ -298,7 +309,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <main class="wrap">
 <section class="sec" id="program">
   <div class="rail"><b>Program</b><i></i></div>
-  <div class="big"><h2>O seară de colinde</h2><p class="note">Ordinea pieselor poate fi diferită la fiecare concert.</p><div class="prog one" id="parts"></div></div>
+  <div class="big"><h2>O seară de colinde</h2><p class="note">Câteva dintre piesele noastre.</p><div class="prog one" id="parts"></div><div class="story"><span class="orn" aria-hidden="true"><i></i><svg><use href="#flake"/></svg><i></i></span><b>Povestea Nașterii lui Isus</b><em>cu invitați speciali</em></div></div>
 </section>
 <section class="sec" id="galerie">
   <div class="rail"><b>Galerie</b><i></i></div>
@@ -320,8 +331,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026','','Biserica Creștină Evanghelică Baptistă','https://maps.app.goo.gl/ZixfKfWYvopzWpYKA'],['27 dec','duminică','Călărași','27 decembrie 2026','16:00','Casa de Cultură','https://maps.app.goo.gl/3uBCNJ6KiNC4hiUM7'],['8 ian','vineri','Vărzărești','8 ianuarie 2027','','','https://maps.app.goo.gl/X1zoXeXQjF8h2qAA9'],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027','','',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','','','']];
   const soon='<em class="soon">în curând</em>';
   document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[6]?`${g[5]?g[5]+', ':''}${g[2]} · <a href="${g[6]}" target="_blank" rel="noopener">vezi pe hartă</a>`:soon}</dd><dt>Telefon</dt><dd><a href="tel:+37367445911">+373 67 445 911</a></dd></dl></details></li>`).join('');
-  const parts=[['',[['Ascultați copii cum curge','colind'],['Din Scriptură cunoaștem','colind'],['Suntem magii din Răsărit','J. H. Hopkins'],['Păstorașii dorm în câmp','V. Krivenkov'],['A coborât din cer Isus','V. Krivenkov'],['Despre Domnul cântăm voios','V. Krivenkov'],['În grajd, într-o iesle','M. Konțevici'],['Doarme Pruncul','V. Gusakova'],['Veniți cu credință','J. M. Martin'],['The Love of God','F. M. Lehman · instrumental'],['Immortal, Invisible','instrumental'],['Povestea Nașterii Domnului','cu invitați speciali']]]];
-  document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part">${p[0]?`<h3>${p[0]}</h3>`:''}${p[1].map(x=>`<div class="pc"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
+  const parts=[['',[['Suntem magii din Răsărit','J. H. Hopkins'],['Păstorașii dorm în câmp','V. Krivenkov'],['În grajd, într-o iesle','M. Konțevici'],['Doarme Pruncul','V. Gusakova'],['O Come, All Ye Faithful','J. M. Martin'],['The Love of God','F. M. Lehman · instrumental'],['Immortal, Invisible','melodie galeză · instrumental']]]];
+  document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part">${p[0]?`<h3>${p[0]}</h3>`:''}${p[1].map(x=>`<div class="pc${x[2]?' sp':''}"><b>${x[2]?'<svg aria-hidden="true"><use href="#flake"/></svg>':''}${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
   /* gallery carousel: slow drift, pauses on hover/touch/focus, arrows, mouse drag; still for reduced motion */
   {
     const P=[['g-ansamblu','Tot ansamblul'],['cor-dirijor','Dirijorul'],['g-pian','La pian'],['g-copii','Corul de copii'],['pian','Violoncelul'],['g-flaut','Flautul'],['g-viori','Viorile'],['cor-aproape','O solistă a corului']];
