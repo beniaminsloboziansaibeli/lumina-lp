@@ -105,4 +105,4 @@ Ești designerul și dezvoltatorul front-end senior al acestui site. Lucrezi ca 
 - 12-15: analytics + dashboard; redactări de text (a03b0bf); „Vezi calendarul”, program scurt, banda în primul ecran pe telefon (29e30e1); surpriza în text și pe bandă (8b733d0). Totul e publicat; afișe A/B/C așteaptă alegerea.
 - 12-15: CLAUDE.md restructurat (jurnalul comprimat, reguli, gust, infrastructură).
 - 12-15: banner Călărași în `_video/banner-fb/`: copertă 1920×1005 („drăguț”), apoi postare FB 1080×1350 cu poza de ansamblu (respinsă: gradient neprofesionist); coperta curată v3 respinsă („basic”); acum 3 direcții A scenă/B bilet ștampilat/C litere → `~/Downloads/Coperta_Calarasi_*.jpg`, așteaptă alegerea. Coperta FB reală: 1920×1010 (1,9:1).
-- 2026-12-15: galeria — caruselul întins pe toată lățimea ecranului (simetric), săgețile aliniate cu coloana. Backup `_video/index.before-carusel-centrat.html`. Nepublicat.
+- 2026-12-15: galeria — caruselul întins pe toată lățimea ecranului (simetric), săgețile aliniate cu coloana. Backup `_video/index.before-carusel-centrat.html`. Publicat (ecd9728).
