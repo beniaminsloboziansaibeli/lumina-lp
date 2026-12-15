@@ -171,6 +171,7 @@ details[open] .more::after{transform:rotate(180deg)}
 
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 .part h3{font-weight:300;font-size:20px;text-transform:uppercase;margin-bottom:8px;color:var(--steel)}
+.prog.one{display:block;columns:2;column-gap:40px}.prog.one .pc{break-inside:avoid}
 .pc{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair)}
 .pc b{font-weight:700}
 .pc span{color:var(--mut);white-space:nowrap}
@@ -211,7 +212,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .logo{top:34px}.logo small{display:none}
   .reel img,.reel video{width:100%;-webkit-mask:linear-gradient(180deg,transparent,#000 25%);mask:linear-gradient(180deg,transparent,#000 25%)}
   .rays{left:60%;top:45%}
-  .cards,.prog,.phs{grid-template-columns:minmax(0,1fr)}
+  .cards,.prog,.phs{grid-template-columns:minmax(0,1fr)}.prog.one{columns:1}
   .card .body{width:90%;margin-top:-46px}
   .gig{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.gig b{grid-column:1/-1;font-size:18px}.gd{grid-template-columns:minmax(0,1fr);gap:2px}.gd dd{margin-bottom:10px}
   .pc{flex-direction:column;gap:0}
@@ -244,7 +245,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <a class="logo" href="#top" aria-label="Lumina s-a arătat, începutul paginii"><svg aria-hidden="true"><use href="#flake"/></svg><b>LUMINA</b><small>Concerte de Crăciun</small></a>
   <div class="cap">
     <h1>LUMINA<br><span class="nw">S-A ARĂTAT</span></h1>
-    <p>Atmosferă cu un cor de copii și ansamblu de cameră</p>
+    <p>Colinde de Crăciun interpretate de corul de copii și ansamblul de cameră</p>
     <div class="acts">
       <a class="tag" href="#concerte"><svg aria-hidden="true"><use href="#flake"/></svg>26 decembrie – 10 ianuarie</a>
       <button class="listen" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Ascultă-ne</span></button>
@@ -266,8 +267,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <section class="sec" id="despre">
   <div class="rail"><b>Despre noi</b><i></i></div>
   <div class="cards">
-    <article class="card"><div class="ph"><img src="img/cor-repetitie.jpg?v=5" alt="Corul și ansamblul de cameră pe scenă, cu dirijorul"></div><div class="body"><h3>Cine suntem<span>Cor de copii și ansamblu de cameră</span></h3><p>De câteva luni bune ne adunăm săptămânal să învățăm cântece și colinde, prin jocuri, activități și repetiții.</p><p>Iar în ajunul Anului Nou pornim la colindat prin biserici și săli de cultură, ca să aducem zâmbete atât copiilor, cât și celor mari.</p><a class="rm" href="#misiune">Citește mai mult</a></div></article>
-    <article class="card"><div class="ph"><img src="img/pian-voci.jpg?v=5" alt="Partitura de pian a colindului „Din Scriptură cunoaștem”"></div><div class="body"><h3>Repertoriul<span>Colind</span></h3><p>Avem cântece compuse și aranjate chiar de noi, special pentru cei mici, dedicate Nașterii Domnului.</p><a class="rm" href="#program">Vezi programul</a></div></article>
+    <article class="card"><div class="ph"><img src="img/cor-repetitie.jpg?v=5" alt="Corul și ansamblul de cameră pe scenă, cu dirijorul"></div><div class="body"><h3>Cine suntem<span>Cor de copii și ansamblu de cameră</span></h3><p>În așteptarea sărbătorilor de iarnă, copii creștini din raionul Călărași se adună săptămânal la repetiții, învățând colinde și cântece de Nașterea Domnului.</p><p>Iar în ajunul Anului Nou pornim la colindat prin biserici și săli de cultură, ca să aducem zâmbete atât copiilor, cât și celor mari.</p><a class="rm" href="#misiune">Citește mai mult</a></div></article>
+    <article class="card"><div class="ph"><img src="img/pian-voci.jpg?v=5" alt="Partitura de pian a colindului „Din Scriptură cunoaștem”"></div><div class="body"><h3>Repertoriul<span>Colind</span></h3><p>Colinde cunoscute și cântece de Nașterea Domnului, adaptate și aranjate de dirijorii corului într-o variantă nouă, dintr-o altă viziune.</p><a class="rm" href="#program">Vezi programul</a></div></article>
     <article class="card"><div class="ph"><img src="img/copii.jpg?v=5" alt="Dirijorul cu ansamblul de cameră și corul la repetiție"></div><div class="body"><h3>Copiii<span>La repetiții</span></h3><p>Fiecare copil învață să cânte într-un cor adevărat, alături de un ansamblu de cameră.</p><a class="rm" href="#galerie">Fotografii</a></div></article>
     <article class="card"><div class="ph"><img src="img/scena.jpg?v=5" alt="Mâna contrabasistului pe corzi"></div><div class="body"><h3>Invitați-ne<span>În orașul vostru</span></h3><p>Vrem să ajungem cu muzică de Nașterea Domnului cât mai departe. Sunați-ne și găsim împreună o dată.</p><a class="rm" href="#contact">Telefoane</a></div></article>
   </div>
@@ -288,8 +289,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="rays" aria-hidden="true"></div>
   <canvas class="snow" aria-hidden="true"></canvas>
   <div class="wrap">
-    <blockquote>Să vestim Nașterea lui Hristos prin muzică frumoasă, cântată de copii.</blockquote>
-    <div class="aims"><div><b>Vestea Nașterii Domnului</b>Fiecare eveniment este o mărturie, nu doar un spectacol.</div><div><b>Muzică adevărată</b>Repertoriu clasic și baroc alături de colind.</div><div><b>Pruncul Isus în centru</b>Fiecare copil învață să cânte despre Mântuitorul venit din cer.</div></div>
+    <blockquote>Să vestim Nașterea lui Hristos prin vocile copiilor.</blockquote>
+    <div class="aims"><div><b>Vestea Nașterii Domnului</b>Menirea noastră este să aducem vestea Nașterii cât mai aproape de fiecare ascultător.</div><div><b>Muzică adevărată</b>Colinde redescoperite în aranjamente în stil clasic și baroc, pentru corul de copii acompaniat de ansamblul de cameră.</div><div><b>Pruncul Isus în centru</b>Bucuria sărbătorilor să-L aibă în centru pe Împăratul Isus Hristos, născut pe pământ.</div></div>
   </div>
   <svg class="band-bot" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C150 14 320 34 500 26S820 10 1000 22 1300 34 1440 20V44H0Z" fill="#F5F1EA"/></svg>
 </section>
@@ -297,7 +298,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <main class="wrap">
 <section class="sec" id="program">
   <div class="rail"><b>Program</b><i></i></div>
-  <div class="big"><h2>O seară în două părți</h2><p class="note">Program de exemplu.</p><div class="prog" id="parts"></div></div>
+  <div class="big"><h2>O seară de colinde</h2><p class="note">Ordinea pieselor poate fi diferită la fiecare concert.</p><div class="prog one" id="parts"></div></div>
 </section>
 <section class="sec" id="galerie">
   <div class="rail"><b>Galerie</b><i></i></div>
@@ -319,8 +320,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026','','Biserica Creștină Evanghelică Baptistă','https://maps.app.goo.gl/ZixfKfWYvopzWpYKA'],['27 dec','duminică','Călărași','27 decembrie 2026','16:00','Casa de Cultură','https://maps.app.goo.gl/3uBCNJ6KiNC4hiUM7'],['8 ian','vineri','Vărzărești','8 ianuarie 2027','','','https://maps.app.goo.gl/X1zoXeXQjF8h2qAA9'],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027','','',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','','','']];
   const soon='<em class="soon">în curând</em>';
   document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[6]?`${g[5]?g[5]+', ':''}${g[2]} · <a href="${g[6]}" target="_blank" rel="noopener">vezi pe hartă</a>`:soon}</dd><dt>Telefon</dt><dd><a href="tel:+37367445911">+373 67 445 911</a></dd></dl></details></li>`).join('');
-  const parts=[['Partea întâi',[['Adeste fideles','J. F. Wade'],['Pastorale, op. 6 nr. 8','A. Corelli'],['O, ce veste minunată','colind'],['Gloria in excelsis Deo','A. Vivaldi']]],['Partea a doua',[['Florile dalbe','colind'],['Stille Nacht','F. X. Gruber'],['Hallelujah','G. F. Händel']]]];
-  document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part"><h3>${p[0]}</h3>${p[1].map(x=>`<div class="pc"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
+  const parts=[['',[['Ascultați copii cum curge','colind'],['Din Scriptură cunoaștem','colind'],['Suntem magii din Răsărit','J. H. Hopkins'],['Păstorașii dorm în câmp','V. Krivenkov'],['A coborât din cer Isus','V. Krivenkov'],['Despre Domnul cântăm voios','V. Krivenkov'],['În grajd, într-o iesle','M. Konțevici'],['Doarme Pruncul','V. Gusakova'],['Veniți cu credință','J. M. Martin'],['The Love of God','F. M. Lehman · instrumental'],['Immortal, Invisible','instrumental'],['Povestea Nașterii Domnului','cu invitați speciali']]]];
+  document.getElementById('parts').innerHTML=parts.map(p=>`<div class="part">${p[0]?`<h3>${p[0]}</h3>`:''}${p[1].map(x=>`<div class="pc"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`).join('');
   /* gallery carousel: slow drift, pauses on hover/touch/focus, arrows, mouse drag; still for reduced motion */
   {
     const P=[['g-ansamblu','Tot ansamblul'],['cor-dirijor','Dirijorul'],['g-pian','La pian'],['g-copii','Corul de copii'],['pian','Violoncelul'],['g-flaut','Flautul'],['g-viori','Viorile'],['cor-aproape','O solistă a corului']];
