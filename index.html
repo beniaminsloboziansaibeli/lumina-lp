@@ -114,7 +114,7 @@ body.locked{overflow:hidden}
 .ticker svg{width:clamp(22px,3vw,44px);height:clamp(22px,3vw,44px);margin:0 clamp(20px,2.6vw,44px);color:var(--ice);flex:none}
 @keyframes run{to{transform:translateX(-50%)}}
 @media(max-width:600px){.hero{height:calc(100svh - 132px);min-height:470px}.ticker{margin-top:8px}}
-.ticker .sub{animation-duration:46s;animation-direction:reverse;border-bottom:1px solid rgba(183,207,224,.25)}
+.ticker .sub{animation-duration:90s;animation-direction:reverse;border-bottom:1px solid rgba(183,207,224,.25)}
 .ticker .sub em{font-style:normal;font-weight:600;font-size:clamp(11px,1vw,13px);letter-spacing:.24em;text-transform:uppercase;color:var(--ice);white-space:nowrap;padding:9px 0}
 .ticker .sub i{width:4px;height:4px;border-radius:50%;background:rgba(183,207,224,.6);margin:0 16px;flex:none}
 .ticker .sub b{width:28px;height:1px;background:var(--red);margin:0 26px;flex:none}
@@ -145,6 +145,7 @@ body.locked{overflow:hidden}
 
 .big h2{font-weight:800;font-size:clamp(36px,4.4vw,56px);text-transform:uppercase;margin-bottom:10px}
 .big>p{margin:0 0 20px}
+.surp{font-weight:700;color:var(--steel);white-space:nowrap}.surp svg{width:17px;height:17px;margin:0 0 0 5px;vertical-align:-2px}
 .gigs{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
 .gigs>li{border-bottom:1px solid var(--hair)}
 .gig{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0;transition:background .2s;cursor:pointer;list-style:none}
@@ -236,7 +237,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/></g></symbol>
+    <symbol id="gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="4"/><path d="M5 13v8h14v-8M12 9v12"/><path d="M12 9C10.5 6 7 5 7.2 7.3 7.4 9 12 9 12 9zM12 9c1.5-3 5-4 4.8-1.7C16.6 9 12 9 12 9z"/></g></symbol><symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2"/></g></symbol>
   </defs>
 </svg>
 
@@ -265,8 +266,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <svg class="drift" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34C120 22 230 40 360 34S600 14 760 26 1020 46 1180 32 1360 18 1440 26V56H0Z" fill="#FBF8F3" opacity=".5"/><path d="M0 44C160 36 300 50 470 44S780 34 940 42 1240 52 1440 40V56H0Z" fill="#F5F1EA"/></svg>
 </section>
 
-<div class="ticker" role="marquee" aria-label="Lansăm ediția a III-a. Călărași, 27 decembrie, ora 16:00">
-  <div class="run sub" aria-hidden="true"><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b></div><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b></div></div>
+<div class="ticker" role="marquee" aria-label="Lansăm ediția a III-a. Călărași, 27 decembrie, ora 16:00. O mică surpriză pentru fiecare copil.">
+  <div class="run sub" aria-hidden="true"><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b></div><div class="set"><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b><em>Călărași</em><i></i><em>27 decembrie</em><i></i><em>ora 16:00</em><b></b><em>O mică surpriză pentru fiecare copil</em><b></b></div></div>
   <div class="run" aria-hidden="true"><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div><div class="set"><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span>Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg><span class="o">Lansăm ediția a III-a</span><svg aria-hidden="true"><use href="#flake"/></svg></div></div>
 </div>
 
@@ -289,7 +290,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="rail"><b>Concerte</b><i></i></div>
   <div class="big">
     <h2>Decembrie – ianuarie</h2>
-    <p>Cinci seri de muzică creștină în săli și biserici. Apăsați pe un concert pentru detalii.</p>
+    <p>Cinci seri de muzică creștină în săli și biserici. Anul acesta, fiecare copil care vine la concert primește și <span class="surp">o mică surpriză<svg aria-hidden="true"><use href="#gift"/></svg></span>. Apăsați pe un concert pentru detalii.</p>
     <ul class="gigs" id="gigs"></ul>
   </div>
 </section>
