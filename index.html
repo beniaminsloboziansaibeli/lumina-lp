@@ -229,6 +229,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .pc{flex-direction:column;gap:0}
   .vids figure{flex-basis:62vw}.vids figure:nth-child(even){transform:translateY(22px)}.vids .fr{padding:5px}.vids figcaption{font-size:11.5px;margin-top:10px;gap:8px}.vids figcaption::before{width:14px}
 }
+/* lightbox: the photo on a night veil, caption below, arrows only in the gallery */
+[data-zoom]{cursor:zoom-in}
+[data-zoom]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:40;background:rgba(17,27,46,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:64px 72px 40px;opacity:0;transition:opacity .25s;touch-action:pinch-zoom;overscroll-behavior:contain}
+.lb[hidden]{display:none}.lb.on{opacity:1}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%;max-height:100%;transition:transform .25s,opacity .25s}
+.lb img{max-width:100%;max-height:calc(100svh - 150px);width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);background:var(--night2)}
+.lb figcaption{margin-top:16px;color:var(--ice2);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;text-align:center}
+.lb figcaption::before,.lb figcaption::after{content:"";width:22px;height:1px;background:rgba(183,207,224,.5);flex:none}
+.lb figcaption:empty{display:none}
+.lb button{position:absolute;width:44px;height:44px;border:1px solid rgba(207,226,240,.4);background:rgba(10,22,40,.4);color:#fff;font:400 20px/1 "Red Hat Display",sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.lb button:hover{background:rgba(207,226,240,.12);border-color:var(--ice)}
+.lb .x{top:18px;right:max(4vw,18px);font-size:26px}
+.lb .p{left:max(2vw,14px);top:50%;margin-top:-22px}.lb .n{right:max(2vw,14px);top:50%;margin-top:-22px}
+.lb.one .p,.lb.one .n{display:none}
+body.lb-on{overflow:hidden}
+@media(max-width:700px){.lb{padding:70px 12px 76px}.lb img{max-height:calc(100svh - 170px)}.lb .p,.lb .n{top:auto;bottom:18px;margin:0}.lb .p{left:calc(50% - 56px)}.lb .n{right:calc(50% - 56px)}}
+@media(prefers-reduced-motion:reduce){.lb,.lb figure{transition:none}}
 @media(prefers-reduced-motion:reduce){.rays,.stars,.listen .eq i{animation:none!important}canvas.snow{display:none}html{scroll-behavior:auto}.menu,.burger span{transition:none}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="4fd5a378-64b2-4dc2-95b8-6e65e2a1eb23" data-domains="luminasaaratat.md"></script>
@@ -324,12 +342,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div><div class="phs"><div><span>Informații despre concerte</span><a href="tel:+37367445911">+373 67 445 911</a></div><div><span>Invitații în orașul vostru</span><a href="tel:+37361016089">+373 61 016 089</a></div></div></div>
   </div>
 </section>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Fotografie mărită" hidden><figure><img alt=""><figcaption></figcaption></figure><button class="x" type="button" aria-label="Închide">×</button><button class="p" type="button" aria-label="Poza anterioară">←</button><button class="n" type="button" aria-label="Poza următoare">→</button></div>
 <footer><div class="wrap"><span>© 2026 Lumina s-a arătat</span><span>Cor de copii și ansamblu de cameră</span></div></footer>
 
 <script>
 {
   /* concerts: [short date, weekday, place, full date, time ('' = în curând), venue ('' = în curând), map link] */
-  const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026','','Biserica Creștină Evanghelică Baptistă','https://maps.app.goo.gl/ZixfKfWYvopzWpYKA'],['27 dec','duminică','Călărași','27 decembrie 2026','16:00','Casa de Cultură','https://maps.app.goo.gl/3uBCNJ6KiNC4hiUM7'],['8 ian','vineri','Vărzărești','8 ianuarie 2027','','','https://maps.app.goo.gl/X1zoXeXQjF8h2qAA9'],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027','','',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','','','']];
+  const gigs=[['26 dec','sâmbătă','Sipoteni','26 decembrie 2026','16:00','Biserica Creștină Evanghelică Baptistă','https://maps.app.goo.gl/ZixfKfWYvopzWpYKA'],['27 dec','duminică','Călărași','27 decembrie 2026','16:00','Casa de Cultură','https://maps.app.goo.gl/3uBCNJ6KiNC4hiUM7'],['8 ian','vineri','Vărzărești','8 ianuarie 2027','','','https://maps.app.goo.gl/X1zoXeXQjF8h2qAA9'],['9 ian','sâmbătă','Horodiște','9 ianuarie 2027','','',''],['10 ian','duminică','Bărboieni','10 ianuarie 2027','','','']];
   const soon='<em class="soon">în curând</em>';
   document.getElementById('gigs').innerHTML=gigs.map(g=>`<li><details><summary class="gig"><b>${g[0]}</b><span class="c">${g[2]} <span>· ${g[1]}</span></span><span class="v">${g[4]?'Ora '+g[4]:'Ora: în curând'}</span><span class="more">Detalii</span></summary><dl class="gd"><dt>Data</dt><dd>${g[1]}, ${g[3]}</dd><dt>Ora</dt><dd>${g[4]||soon}</dd><dt>Locația</dt><dd>${g[6]?`${g[5]?g[5]+', ':''}${g[2]} · <a href="${g[6]}" target="_blank" rel="noopener">vezi pe hartă</a>`:soon}</dd><dt>Telefon</dt><dd><a href="tel:+37367445911">+373 67 445 911</a></dd></dl></details></li>`).join('');
   const parts=[['',[['Suntem magii din Răsărit','J. H. Hopkins'],['Păstorașii dorm în câmp','V. Krivenkov'],['În grajd, într-o iesle','M. Konțevici'],['Doarme Pruncul','V. Gusakova'],['O Come, All Ye Faithful','J. M. Martin'],['The Love of God','F. M. Lehman · instrumental'],['Immortal, Invisible','melodie galeză · instrumental']]]];
@@ -344,7 +363,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const half=()=>tr.children[P.length].offsetLeft-tr.children[0].offsetLeft;
     const wrap=()=>{const h=half();if(pos>=h)pos-=h;else if(pos<0)pos+=h;tr.scrollLeft=pos};
     const pause=ms=>{hold=performance.now()+ms};
-    const tick=t=>{const dt=last?Math.min(t-last,50):16;last=t;if(vis&&!still&&!hover&&t>hold){pos+=dt*.032;wrap()}requestAnimationFrame(tick)};
+    const tick=t=>{const dt=last?Math.min(t-last,50):16;last=t;if(vis&&!still&&!hover&&t>hold&&!document.body.classList.contains('lb-on')){pos+=dt*.032;wrap()}requestAnimationFrame(tick)};
     tr.addEventListener('scroll',()=>{if(Math.abs(tr.scrollLeft-pos)>1){pos=tr.scrollLeft;if(pos>=half()||pos<=0)wrap()}},{passive:true});
     tr.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
     tr.addEventListener('pointerleave',()=>{hover=false;pause(800)});
@@ -360,6 +379,47 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();by(1)}if(e.key==='ArrowLeft'){e.preventDefault();by(-1)}});
     new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(tr);
     requestAnimationFrame(tick);
+  }
+
+  /* lightbox: tap (not drag) on a photo opens it big; gallery photos browse with arrows/swipe */
+  {
+    const lb=document.querySelector('.lb'),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),fg=lb.querySelector('figure');
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gal=[...document.querySelectorAll('#vids figure:not([aria-hidden]) img')],cards=[...document.querySelectorAll('.card .ph img')];
+    const all=[...gal,...cards];
+    let set=[],i=0,back=null,loc='';
+    const capOf=el=>el.closest('.card')?el.closest('.card').querySelector('h3').firstChild.textContent.trim():el.closest('figure').querySelector('figcaption').textContent;
+    const show=()=>{const el=set[i];im.src=el.currentSrc||el.src;im.alt=el.alt;cap.textContent=capOf(el);fg.style.transform='';fg.style.opacity=''};
+    const open=(el,l)=>{loc=l;set=l==='galerie'?gal:[el];i=set.indexOf(el);back=document.activeElement;lb.classList.toggle('one',set.length<2);show();
+      lb.hidden=false;document.body.classList.add('lb-on');requestAnimationFrame(()=>lb.classList.add('on'));lb.querySelector('.x').focus({preventScroll:true});
+      document.dispatchEvent(new CustomEvent('lumina:zoom',{detail:{loc:l==='galerie'?'galerie':'cartonas',poza:(el.getAttribute('src')||'').split('/').pop().split('?')[0]}}))};
+    const close=()=>{if(lb.hidden)return;lb.classList.remove('on');document.body.classList.remove('lb-on');const done=()=>{lb.hidden=true;im.removeAttribute('src')};still?done():setTimeout(done,250);
+      if(back&&back!==document.body)back.focus({preventScroll:true})};
+    const go=n=>{if(set.length<2)return;i=(i+n+set.length)%set.length;show()};
+    all.forEach(el=>{el.dataset.zoom='';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Mărește fotografia: '+el.alt)});
+    /* duplicates of the looping gallery open their original */
+    document.querySelectorAll('#vids figure[aria-hidden] img').forEach(el=>el.dataset.zoom='');
+    const src=el=>el.closest('.card')?[el,'cartonas']:[gal[[...el.closest('#vids').children].indexOf(el.closest('figure'))%gal.length],'galerie'];
+    let down=null;
+    document.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]},true);
+    document.addEventListener('click',e=>{const el=e.target.closest('[data-zoom]');if(!el)return;
+      if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const [o,l]=src(el);open(o,l)});
+    all.forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const [o,l]=src(el);open(o,l)}}));
+    lb.querySelector('.x').addEventListener('click',close);
+    lb.querySelector('.p').addEventListener('click',()=>go(-1));lb.querySelector('.n').addEventListener('click',()=>go(1));
+    lb.addEventListener('click',e=>{if(e.target===lb||e.target===fg)close()});
+    lb.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();close()}
+      else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
+      else if(e.key==='Tab'){const b=[...lb.querySelectorAll('button')].filter(x=>x.offsetParent);const f=b[0],l=b[b.length-1];
+        if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}});
+    /* swipe: down closes, sideways browses */
+    let t0=null;
+    lb.addEventListener('touchstart',e=>{t0=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+    lb.addEventListener('touchmove',e=>{if(!t0||e.touches.length>1)return;const dx=e.touches[0].clientX-t0[0],dy=e.touches[0].clientY-t0[1];
+      if(dy>0&&dy>Math.abs(dx)){fg.style.transition='none';fg.style.transform=`translateY(${dy}px)`;fg.style.opacity=Math.max(.3,1-dy/400)}},{passive:true});
+    lb.addEventListener('touchend',e=>{if(!t0)return;const c=e.changedTouches[0],dx=c.clientX-t0[0],dy=c.clientY-t0[1];t0=null;fg.style.transition='';
+      if(dy>90&&dy>Math.abs(dx))close();else{fg.style.transform='';fg.style.opacity='';if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1)}});
   }
 
   /* mobile menu */
@@ -417,6 +477,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   });
   document.addEventListener('click',e=>{const b=e.target.closest('.listen');if(b)ev('Ascultă-ne',{stare:b.getAttribute('aria-pressed')==='true'?'oprit':'pornit'})},true);
   document.getElementById('gigs')?.addEventListener('toggle',e=>{if(e.target.open)ev('Concert deschis',{oras:e.target.querySelector('.c')?.firstChild?.textContent.trim()||''})},true);
+  document.addEventListener('lumina:zoom',e=>ev('Poză mărită',e.detail));
   const seen=new Set();addEventListener('scroll',()=>{const d=document.documentElement,p=(scrollY+innerHeight)/d.scrollHeight*100;for(const t of [25,50,75,100])if(p>=t-1&&!seen.has(t)){seen.add(t);ev('Derulare '+t+'%')}},{passive:true});
 })();
 </script>
